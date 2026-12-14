@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de ejercicios</title>
+<meta name="description" content="Crea fichas de práctica y evaluaciones de Matemáticas para Inicial, Primaria y Secundaria, y descárgalas en PDF.">
+<meta name="theme-color" content="#1d3fa6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icono-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header>
+<h1>Generador de ejercicios</h1>
+<p>Fichas de práctica y evaluaciones de Matemáticas para Inicial, Primaria y Secundaria. Elige el grado y los temas, ajusta cada ejercicio y descarga el PDF con su clave de respuestas.</p>
+<div class="cuenta" id="cuenta"></div>
+</header>
+<main>
+<aside>
+<h2>Grado y temas</h2>
+<label for="grade">Grado</label>
+<select id="grade"></select>
+<label>Temas (toca para elegir)</label>
+<div class="chips" id="topics"></div>
+
+<h2>Documento</h2>
+<div class="seg" id="doc"><button type="button" data-v="eval">Evaluación</button><button type="button" data-v="ficha">Ficha de práctica</button></div>
+<div class="row">
+<div><label for="count">N.° de ejercicios</label><input id="count" type="number" min="1" max="40" inputmode="numeric"></div>
+<div><label for="type">Tipo de pregunta</label><select id="type"><option value="dev">Desarrollo</option><option value="mc">Opción múltiple</option><option value="mix">Mixto</option></select></div>
+</div>
+<div class="row">
+<div><label for="versions">Versiones</label><select id="versions"><option value="1">Una versión</option><option value="2">Dos (A y B)</option></select></div>
+<div id="totalw"><label for="total">Puntaje total</label><input id="total" type="number" min="1" max="100" inputmode="numeric"></div>
+</div>
+<label class="chk"><input type="checkbox" id="key"> Incluir clave de respuestas en el PDF</label>
+<button class="btn main full" id="gen" type="button">Generar ejercicios</button>
+<p class="hint">Al generar se reemplazan los ejercicios automáticos. Tus ejercicios propios se conservan.</p>
+
+<h2>Encabezado</h2>
+<label for="school">Institución o academia</label>
+<input id="school" type="text" placeholder="I.E. N.° 1234 San Martín">
+<label for="title">Título</label>
+<input id="title" type="text">
+<label for="teacher">Docente (opcional)</label>
+<input id="teacher" type="text">
+<label for="instr">Indicaciones</label>
+<textarea id="instr"></textarea>
+
+<h2>Crear ejercicio propio</h2>
+<label for="cq">Enunciado</label>
+<textarea id="cq" placeholder="Rosa compró 3 kilos de arroz a S/ 4 cada kilo. ¿Cuánto pagó?"></textarea>
+<label for="ca">Respuesta correcta</label>
+<input id="ca" type="text" placeholder="S/ 12">
+<label for="cw">Opciones incorrectas (opcional, separadas por ;)</label>
+<input id="cw" type="text" placeholder="S/ 7; S/ 10; S/ 15">
+<p class="hint">Si escribes opciones incorrectas, el ejercicio será de opción múltiple.</p>
+<button class="btn full" id="add" type="button">Agregar a la hoja</button>
+</aside>
+
+<section class="desk">
+<div class="bar">
+<div class="tabs" id="tabs"></div>
+<span class="sp"></span>
+<button class="btn" id="undo" type="button">Deshacer</button>
+<button class="btn" id="copy" type="button">Copiar texto</button>
+<button class="btn main" id="pdf" type="button">Descargar PDF</button>
+</div>
+<div id="msg" role="status"></div>
+<div class="sheet" id="sheet"><p class="empty">Cargando…</p></div>
+</section>
+</main>
+
+
+<div class="capa" id="login" hidden>
+<form class="caja" id="lForm" novalidate>
+<h2 class="ct">Generador de ejercicios</h2>
+<p class="sub">Fichas y evaluaciones de Matemáticas listas para imprimir.</p>
+<div class="seg" id="loginTabs"><button type="button" data-m="entrar">Ingresar</button><button type="button" data-m="registro">Crear cuenta</button></div>
+<div class="solo-registro" hidden><label for="lNombre">Nombre</label><input id="lNombre" type="text" autocomplete="name"></div>
+<div class="solo-registro" hidden><label for="lTel">Celular (WhatsApp)</label><input id="lTel" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div><label for="lEmail">Correo</label><input id="lEmail" type="email" autocomplete="email" required></div>
+<div><label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password"></div>
+<button class="btn main full" id="lEnviar" type="submit">Ingresar</button>
+<button class="lnk" id="lOlvide" type="button">¿Olvidaste tu contraseña?</button>
+<p class="lmsg" id="lMsg" role="status"></p>
+</form>
+</div>
+
+<div class="capa" id="planes" hidden>
+<div class="caja ancha">
+<h2 class="ct">Elige tu plan</h2>
+<p class="sub" id="planesAviso"></p>
+<div class="planes" id="planesLista"></div>
+<p class="pago" id="planesPago"></p>
+<p class="hint">Nuestro WhatsApp: <span id="planesWa"></span></p>
+<button class="btn full" id="planesCerrar" type="button">Cerrar</button>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/generadores.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body>
+</html>
