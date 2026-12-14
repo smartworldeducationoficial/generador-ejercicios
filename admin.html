@@ -12,7 +12,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilos.css">
 <style>
-.adm{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+:root{--ancho:1100px}
+main.adm{display:block;background:none;padding:24px max(4vw,16px) 48px}
+@media(min-width:980px){main.adm{padding-inline:max(24px,calc((100% - var(--ancho))/2 + 24px))}}
 .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
 .cifras div{background:var(--card);border-radius:12px;padding:14px 16px}
 .cifras b{display:block;font-size:30px;line-height:1.1}
@@ -27,7 +29,8 @@ td .btn{min-height:38px;padding:5px 10px;font-size:14px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ok{color:#5fd68f}}
 :root[data-theme=dark] .ok{color:#5fd68f}
 h2{font-size:22px;margin:32px 0 10px}
-#buscar{max-width:420px;margin-bottom:12px}
+#buscar{max-width:420px;margin-bottom:6px}
+#total{margin:0 0 12px}
 @media(max-width:700px){.tabla thead{display:none}.tabla tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tabla td{border:0;padding:3px 0}}
 </style>
 </head>
@@ -41,7 +44,8 @@ h2{font-size:22px;margin:32px 0 10px}
 <main class="adm" id="panel" hidden>
 <div class="cifras" id="cifras"></div>
 <label for="buscar">Buscar por correo, nombre o celular</label>
-<input id="buscar" type="text" autocomplete="off">
+<input id="buscar" type="search" autocomplete="off" placeholder="ej. maria@gmail.com">
+<p class="hint" id="total" role="status"></p>
 <div class="scroll"><table class="tabla"><thead><tr><th>Usuario</th><th>Estado</th><th>Activar o renovar</th></tr></thead><tbody id="usuarios"></tbody></table></div>
 <h2>Últimos pagos registrados</h2>
 <div class="scroll"><table><thead><tr><th>Fecha</th><th>Correo</th><th>Plan</th><th>Monto</th></tr></thead><tbody id="pagos"></tbody></table></div>

@@ -79,6 +79,14 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button[data-ac
 
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;edit=null;save();render()});
 $('topics').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;st.topics=st.topics.includes(id)?st.topics.filter(x=>x!=id):[...st.topics,id];save();controls()});
+$('todos').addEventListener('click',()=>{st.topics=TOPICS.filter(t=>valid(t.id)).map(t=>t.id);save();controls()});
+$('ninguno').addEventListener('click',()=>{st.topics=[];save();controls()});
+$('limpiar').addEventListener('click',()=>{const was=st.doc;
+ Object.assign(st,{topics:[],count:DEF.count,type:DEF.type,versions:DEF.versions,key:DEF.key,total:DEF.total,doc:DEF.doc});
+ if(st.instr==INSTR[was])st.instr=INSTR[st.doc];
+ if(st.title=='Ficha de práctica de Matemáticas')st.title=DEF.title;
+ if(st.view=='B')st.view='A';
+ save();controls();render();msg('Filtros limpios. Elige los temas y pulsa Generar ejercicios.')});
 $('doc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const was=st.doc;st.doc=b.dataset.v;
  if(st.instr==INSTR[was])st.instr=INSTR[st.doc];
  if(st.doc=='ficha'&&st.title=='Evaluación de Matemáticas')st.title='Ficha de práctica de Matemáticas';

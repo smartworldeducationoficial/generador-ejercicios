@@ -18,8 +18,10 @@ if (!C.SUPABASE_URL || C.SUPABASE_URL.includes('TU-PROYECTO')) {
   };
 
   function pintar() {
-    const q = $('buscar').value.trim().toLowerCase();
-    const lista = usuarios.filter(u => !q || [u.email, u.nombre, u.telefono].some(x => (x || '').toLowerCase().includes(q)));
+    const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '');
+    const q = norm($('buscar').value);
+    const lista = usuarios.filter(u => !q || [u.email, u.nombre, u.telefono].some(x => norm(x).includes(q)));
+    $('total').textContent = q ? `${lista.length} de ${usuarios.length} usuarios` : `${usuarios.length} usuarios`;
     $('usuarios').innerHTML = lista.map(u => `<tr>
       <td><b>${esc(u.email)}</b><br>${esc(u.nombre || '')}${u.telefono ? ` · ${esc(u.telefono)}` : ''}<br><span class="hint">Registrado ${fecha(u.creado)}</span></td>
       <td>${estado(u)}</td>
