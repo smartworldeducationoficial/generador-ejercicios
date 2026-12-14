@@ -13,10 +13,13 @@ window.CONFIG = {
   NOMBRE_APP: 'Generador de ejercicios',
 
   // 3) Tu WhatsApp con código de país, sin + ni espacios (Perú = 51)
-  WHATSAPP: '51999999999',
+  WHATSAPP: '51912200989',
 
   // 4) Cómo te pagan (se muestra en la ventana de planes)
-  INSTRUCCIONES_PAGO: 'Paga por Yape o Plin al 999 999 999 (a nombre de Tu Nombre) y envía la captura por WhatsApp. Activamos tu cuenta el mismo día.',
+  INSTRUCCIONES_PAGO: 'Escanea el QR con Yape o yapea al 912 200 989 (a nombre de Erick Geovanny Meneses Cardenas). Luego pulsa "Pedir por WhatsApp" en tu plan y envía la captura del pago. Activamos tu cuenta el mismo día.',
+
+  // Imagen del QR de Yape que se muestra en la ventana de planes ('' para ocultarla)
+  QR_PAGO: 'img/yape-qr.jpg',
 
   // 5) Descargas gratis por cuenta nueva.
   //    Si lo cambias, cambia también "limite" en supabase.sql (función usar_descarga).
@@ -24,8 +27,8 @@ window.CONFIG = {
 
   // 6) Planes y precios en soles. "dias" es lo que dura el acceso.
   PLANES: [
-    { id: 'mensual',    nombre: 'Mensual',    precio: 15,  dias: 30,  detalle: 'Para docentes y padres' },
-    { id: 'trimestral', nombre: 'Trimestral', precio: 40,  dias: 90,  detalle: 'Un bimestre completo y algo más' },
-    { id: 'anual',      nombre: 'Anual',      precio: 120, dias: 365, detalle: 'Todo el año escolar' }
+    { id: 'mensual',    nombre: 'Mensual',    precio: 5,   dias: 30,  detalle: 'Para docentes y padres' },
+    { id: 'trimestral', nombre: 'Trimestral', precio: 12,  dias: 90,  detalle: 'Un bimestre completo y algo más' },
+    { id: 'anual',      nombre: 'Anual',      precio: 20,  dias: 365, detalle: 'Todo el año escolar' }
   ]
 };

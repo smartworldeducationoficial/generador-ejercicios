@@ -32,6 +32,7 @@ function barra() {
 function planes(aviso) {
   $('planesAviso').textContent = aviso;
   $('planesPago').textContent = C.INSTRUCCIONES_PAGO;
+  if (C.QR_PAGO) { $('planesQr').src = C.QR_PAGO; $('planesQr').hidden = false; }
   $('planesLista').innerHTML = C.PLANES.map(p => `<div class="plan"><b>${esc(p.nombre)}</b><span class="precio">S/ ${esc(p.precio)}</span><span>${esc(p.detalle || '')}</span><a class="btn main" href="${wa(p)}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>`).join('');
   $('planesWa').textContent = '+' + C.WHATSAPP;
   $('planes').hidden = false;
